@@ -8,6 +8,7 @@
 так как это вызовет ошибку `OSError: source code not available`.
 """
 
+from analytics import group_operations_by_category
 import json
 import os
 from datetime import datetime
@@ -344,26 +345,20 @@ class MainScreen(Screen):
         self.load_expenses()
 
 
-
     def show_analytics(self):
         """Графики доходов и расходов по категориям"""
-        expenses = {}
-        incomes = {}
 
-        for key in self.store.keys():
-            operation = self.store.get(key)
-            category = operation['category']
-            amount = operation['amount']
-            operation_type = operation.get('type', 'expense')
+        operations = [
+            self.store.get(key)
+            for key in self.store.keys()
+        ]
 
-            if operation_type == 'income':
-                incomes[category] = incomes.get(category, 0) + amount
-            else:
-                expenses[category] = expenses.get(category, 0) + amount
+        expenses, incomes = group_operations_by_category(operations)
 
         if not expenses and not incomes:
             self.show_error_popup("Аналитика", "Нет данных")
             return
+
 
         fig = Figure(figsize=(10, 4))
 

@@ -1,0 +1,21 @@
+
+{
+  "expense_demo_1": {
+    "category": "Маркетинг",
+    "description": "Оплата рекламы",
+    "amount": 5000.0,
+    "date": "2026-11-18 12:00:00"
+  },
+  "expense_demo_2": {
+    "category": "Офис",
+    "description": "Канцелярские товары",
+    "amount": 1500.0,
+    "date": "2026-11-18 13:00:00"
+  },
+  "income_demo_1": {
+    "category": "Продажи",
+    "description": "Оплата заказа клиентом",
+    "amount": 15000.0,
+    "date": "2026-11-18 14:00:00"
+  }
+}
